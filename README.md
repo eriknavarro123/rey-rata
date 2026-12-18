@@ -172,11 +172,6 @@ La escena `scenes/test_players.tscn` sirve para probar los personajes sin red:
 
 ---
 
-## Licencia
-
-Pendiente de elegir. Si quieres que otros puedan usar o modificar el juego, añade un archivo `LICENSE` (por ejemplo, [MIT](https://choosealicense.com/licenses/mit/)).
-
----
 
 ## Autor
 
