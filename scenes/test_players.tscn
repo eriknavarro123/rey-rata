@@ -1,0 +1,60 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/map.tscn" id="1_map"]
+[ext_resource type="Script" path="res://scripts/graphics_quality.gd" id="2_quality"]
+[ext_resource type="Script" path="res://scripts/test_players.gd" id="3_test"]
+
+[sub_resource type="ProceduralSkyMaterial" id="Sky_mat"]
+sky_top_color = Color(0.32, 0.58, 0.9, 1)
+sky_horizon_color = Color(0.78, 0.88, 0.97, 1)
+ground_bottom_color = Color(0.45, 0.5, 0.45, 1)
+ground_horizon_color = Color(0.78, 0.88, 0.97, 1)
+
+[sub_resource type="Sky" id="Sky_main"]
+sky_material = SubResource("Sky_mat")
+radiance_size = 0
+
+[sub_resource type="Environment" id="Environment_main"]
+background_mode = 2
+sky = SubResource("Sky_main")
+ambient_light_source = 2
+ambient_light_color = Color(0.9, 0.93, 1, 1)
+ambient_light_energy = 0.8
+ssr_enabled = false
+ssao_enabled = false
+ssil_enabled = false
+sdfgi_enabled = false
+glow_enabled = false
+
+[node name="TestPlayers" type="Node3D"]
+script = ExtResource("3_test")
+
+[node name="Map" parent="." instance=ExtResource("1_map")]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_main")
+
+[node name="Sun" type="DirectionalLight3D" parent="." groups=["sun"]]
+rotation_degrees = Vector3(-50, -35, 0)
+light_color = Color(1, 0.96, 0.88, 1)
+light_energy = 0.75
+shadow_enabled = false
+directional_shadow_mode = 0
+directional_shadow_max_distance = 45.0
+
+[node name="GraphicsQuality" type="Node" parent="."]
+script = ExtResource("2_quality")
+
+[node name="HelpLayer" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="Help" type="Label" parent="HelpLayer"]
+offset_left = 12.0
+offset_top = 12.0
+offset_right = 1100.0
+offset_bottom = 60.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 15
+text = "PRUEBAS FASE 2 · 7 Rata · 8 Gato · 9 Dueño · Retroceso reiniciar quesos/ratas · F9 calidad gráfica · Esc libera el ratón
+WASD mover · Espacio saltar · Shift correr (rata) · E interactuar (rata) · Clic acción · Q concentrarte (gato) · 1-4 / rueda herramientas (Dueño)"

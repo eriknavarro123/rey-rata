@@ -1,0 +1,60 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/props/cheese.gd" id="1_cheese"]
+[ext_resource type="Shader" path="res://shaders/cheese_aura.gdshader" id="2_aura"]
+
+[sub_resource type="SphereShape3D" id="Shape_cheese"]
+radius = 0.25
+
+[sub_resource type="PrismMesh" id="Mesh_cheese"]
+left_to_right = 0.0
+size = Vector3(0.3, 0.16, 0.24)
+
+[sub_resource type="StandardMaterial3D" id="Mat_cheese"]
+albedo_color = Color(1, 0.82, 0.2, 1)
+roughness = 0.6
+emission_enabled = true
+emission = Color(0.55, 0.38, 0, 1)
+emission_energy_multiplier = 1.4
+
+[sub_resource type="CylinderMesh" id="Mesh_aura"]
+top_radius = 0.06
+bottom_radius = 0.42
+height = 2.0
+radial_segments = 12
+rings = 1
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="ShaderMaterial" id="Mat_aura"]
+render_priority = 1
+shader = ExtResource("2_aura")
+shader_parameter/aura_color = Color(1, 0.82, 0.12, 1)
+shader_parameter/intensity = 1.0
+shader_parameter/beam_height = 2.0
+shader_parameter/pulse_speed = 2.2
+
+[node name="Cheese" type="Area3D"]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_cheese")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.12, 0)
+shape = SubResource("Shape_cheese")
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.14, 0)
+rotation_degrees = Vector3(0, 25, 0)
+mesh = SubResource("Mesh_cheese")
+material_override = SubResource("Mat_cheese")
+
+[node name="Aura" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1, 0)
+cast_shadow = 0
+mesh = SubResource("Mesh_aura")
+material_override = SubResource("Mat_aura")
+
+[node name="Notifier" type="VisibleOnScreenNotifier3D" parent="."]
+aabb = AABB(-0.5, 0, -0.5, 1, 2.2, 1)

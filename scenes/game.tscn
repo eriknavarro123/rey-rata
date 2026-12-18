@@ -1,0 +1,71 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/map.tscn" id="1_map"]
+[ext_resource type="Script" path="res://scripts/graphics_quality.gd" id="2_quality"]
+[ext_resource type="Script" path="res://scripts/network/game_world.gd" id="3_world"]
+[ext_resource type="Script" path="res://scripts/network/game_state.gd" id="4_state"]
+[ext_resource type="PackedScene" path="res://scenes/ui.tscn" id="5_ui"]
+[ext_resource type="Script" path="res://scripts/game/game_manager.gd" id="6_manager"]
+[ext_resource type="PackedScene" path="res://scenes/props/exit_door.tscn" id="7_door"]
+
+[sub_resource type="ProceduralSkyMaterial" id="Sky_mat"]
+sky_top_color = Color(0.32, 0.58, 0.9, 1)
+sky_horizon_color = Color(0.78, 0.88, 0.97, 1)
+ground_bottom_color = Color(0.45, 0.5, 0.45, 1)
+ground_horizon_color = Color(0.78, 0.88, 0.97, 1)
+
+[sub_resource type="Sky" id="Sky_main"]
+sky_material = SubResource("Sky_mat")
+radiance_size = 0
+
+[sub_resource type="Environment" id="Environment_main"]
+background_mode = 2
+sky = SubResource("Sky_main")
+ambient_light_source = 2
+ambient_light_color = Color(0.9, 0.93, 1, 1)
+ambient_light_energy = 0.8
+ssr_enabled = false
+ssao_enabled = false
+ssil_enabled = false
+sdfgi_enabled = false
+glow_enabled = false
+
+[node name="Game" type="Node3D"]
+script = ExtResource("3_world")
+
+[node name="Map" parent="." instance=ExtResource("1_map")]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_main")
+
+[node name="Sun" type="DirectionalLight3D" parent="." groups=["sun"]]
+rotation_degrees = Vector3(-50, -35, 0)
+light_color = Color(1, 0.96, 0.88, 1)
+light_energy = 0.75
+shadow_enabled = false
+directional_shadow_mode = 0
+directional_shadow_max_distance = 70.0
+
+[node name="GraphicsQuality" type="Node" parent="."]
+script = ExtResource("2_quality")
+
+[node name="Players" type="Node3D" parent="."]
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="PlayerSpawner" type="MultiplayerSpawner" parent="."]
+spawn_path = NodePath("../Players")
+
+[node name="PropSpawner" type="MultiplayerSpawner" parent="."]
+spawn_path = NodePath("../Props")
+
+[node name="GameState" type="Node" parent="."]
+script = ExtResource("4_state")
+
+[node name="ExitDoor" parent="." instance=ExtResource("7_door")]
+position = Vector3(0, 0, 30.2)
+
+[node name="GameManager" type="Node" parent="."]
+script = ExtResource("6_manager")
+
+[node name="HUD" parent="." instance=ExtResource("5_ui")]

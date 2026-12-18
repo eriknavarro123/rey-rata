@@ -1,0 +1,522 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/players/cat_player.gd" id="1_cat"]
+[ext_resource type="Script" path="res://scripts/players/scent_overlay.gd" id="2_scent"]
+[ext_resource type="Shader" path="res://shaders/focus_gray.gdshader" id="3_shader"]
+[ext_resource type="Script" path="res://scripts/players/quadruped_animator.gd" id="4_anim"]
+
+[sub_resource type="CapsuleShape3D" id="Shape_cat"]
+radius = 0.25
+height = 0.8
+
+[sub_resource type="BoxShape3D" id="Shape_claw"]
+size = Vector3(0.9, 0.7, 0.9)
+
+[sub_resource type="SphereShape3D" id="Shape_arm"]
+radius = 0.12
+
+[sub_resource type="ShaderMaterial" id="Mat_focus"]
+shader = ExtResource("3_shader")
+shader_parameter/amount = 0.0
+shader_parameter/vignette = 0.55
+
+[sub_resource type="StandardMaterial3D" id="Mat_fur"]
+albedo_color = Color(0.9, 0.55, 0.25, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_stripe"]
+albedo_color = Color(0.5, 0.26, 0.1, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_belly"]
+albedo_color = Color(0.97, 0.9, 0.78, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_pink"]
+albedo_color = Color(0.95, 0.6, 0.65, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="Mat_eye"]
+albedo_color = Color(0.4, 0.9, 0.35, 1)
+roughness = 0.2
+emission_enabled = true
+emission = Color(0.1, 0.35, 0.08, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_dark"]
+albedo_color = Color(0.03, 0.03, 0.03, 1)
+roughness = 0.3
+
+[sub_resource type="StandardMaterial3D" id="Mat_swipe"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 1, 1, 0.6)
+
+[sub_resource type="CapsuleMesh" id="Mesh_body"]
+radius = 0.14
+height = 0.62
+radial_segments = 12
+rings = 4
+
+[sub_resource type="SphereMesh" id="Mesh_chest"]
+radius = 0.16
+height = 0.32
+radial_segments = 12
+rings = 6
+
+[sub_resource type="SphereMesh" id="Mesh_haunch"]
+radius = 0.155
+height = 0.31
+radial_segments = 12
+rings = 6
+
+[sub_resource type="SphereMesh" id="Mesh_belly"]
+radius = 0.12
+height = 0.24
+radial_segments = 10
+rings = 5
+
+[sub_resource type="SphereMesh" id="Mesh_stripe"]
+radius = 0.1
+height = 0.2
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="Mesh_skull"]
+radius = 0.125
+height = 0.25
+radial_segments = 12
+rings = 6
+
+[sub_resource type="SphereMesh" id="Mesh_muzzle"]
+radius = 0.06
+height = 0.12
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="Mesh_nose"]
+radius = 0.017
+height = 0.034
+radial_segments = 6
+rings = 3
+
+[sub_resource type="SphereMesh" id="Mesh_eye"]
+radius = 0.026
+height = 0.052
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="Mesh_pupil"]
+radius = 0.013
+height = 0.026
+radial_segments = 6
+rings = 3
+
+[sub_resource type="PrismMesh" id="Mesh_ear"]
+size = Vector3(0.1, 0.12, 0.035)
+
+[sub_resource type="PrismMesh" id="Mesh_ear_inner"]
+size = Vector3(0.06, 0.08, 0.02)
+
+[sub_resource type="BoxMesh" id="Mesh_whisker"]
+size = Vector3(0.12, 0.003, 0.003)
+
+[sub_resource type="BoxMesh" id="Mesh_upper_f"]
+size = Vector3(0.075, 0.2, 0.075)
+
+[sub_resource type="BoxMesh" id="Mesh_upper_b"]
+size = Vector3(0.09, 0.2, 0.1)
+
+[sub_resource type="BoxMesh" id="Mesh_shin"]
+size = Vector3(0.055, 0.19, 0.055)
+
+[sub_resource type="SphereMesh" id="Mesh_paw"]
+radius = 0.04
+height = 0.08
+radial_segments = 8
+rings = 4
+
+[sub_resource type="CylinderMesh" id="Mesh_tail"]
+top_radius = 0.03
+bottom_radius = 0.036
+height = 0.15
+radial_segments = 8
+rings = 1
+
+[sub_resource type="BoxMesh" id="Mesh_swipe"]
+size = Vector3(0.6, 0.02, 0.35)
+
+[sub_resource type="SceneReplicationConfig" id="Repl_cat"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+properties/2/path = NodePath(".:velocity")
+properties/2/spawn = true
+properties/2/replication_mode = 1
+properties/3/path = NodePath(".:grounded")
+properties/3/spawn = true
+properties/3/replication_mode = 2
+properties/4/path = NodePath(".:focus")
+properties/4/spawn = true
+properties/4/replication_mode = 1
+
+[node name="CatPlayer" type="CharacterBody3D" groups=["cats", "hunters"]]
+collision_layer = 4
+collision_mask = 1
+floor_snap_length = 0.35
+script = ExtResource("1_cat")
+walk_speed = 7.0
+acceleration = 38.0
+air_acceleration = 10.0
+
+[node name="Sync" type="MultiplayerSynchronizer" parent="."]
+replication_config = SubResource("Repl_cat")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.4, 0)
+shape = SubResource("Shape_cat")
+
+[node name="Model" type="Node3D" parent="."]
+script = ExtResource("4_anim")
+stride_length = 2.0
+leg_swing_walk = 0.5
+leg_swing_run = 0.85
+knee_flex = 0.9
+run_speed = 7.0
+body_bob = 0.02
+lean_run = 0.1
+crouch_drop = 0.08
+tail_wave = 0.3
+tail_wave_speed = 2.4
+
+[node name="Rig" type="Node3D" parent="Model"]
+
+[node name="Body" type="MeshInstance3D" parent="Model/Rig"]
+position = Vector3(0, 0.45, 0.05)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("Mesh_body")
+material_override = SubResource("Mat_fur")
+
+[node name="Chest" type="MeshInstance3D" parent="Model/Rig"]
+position = Vector3(0, 0.46, -0.2)
+mesh = SubResource("Mesh_chest")
+material_override = SubResource("Mat_fur")
+
+[node name="Haunch" type="MeshInstance3D" parent="Model/Rig"]
+position = Vector3(0, 0.45, 0.27)
+mesh = SubResource("Mesh_haunch")
+material_override = SubResource("Mat_fur")
+
+[node name="Belly" type="MeshInstance3D" parent="Model/Rig"]
+position = Vector3(0, 0.38, 0)
+scale = Vector3(0.9, 0.55, 2.4)
+mesh = SubResource("Mesh_belly")
+material_override = SubResource("Mat_belly")
+
+[node name="StripeA" type="MeshInstance3D" parent="Model/Rig"]
+position = Vector3(0, 0.585, -0.12)
+scale = Vector3(1.1, 0.2, 0.35)
+mesh = SubResource("Mesh_stripe")
+material_override = SubResource("Mat_stripe")
+
+[node name="StripeB" type="MeshInstance3D" parent="Model/Rig"]
+position = Vector3(0, 0.59, 0.02)
+scale = Vector3(1.1, 0.2, 0.35)
+mesh = SubResource("Mesh_stripe")
+material_override = SubResource("Mat_stripe")
+
+[node name="StripeC" type="MeshInstance3D" parent="Model/Rig"]
+position = Vector3(0, 0.585, 0.16)
+scale = Vector3(1.1, 0.2, 0.35)
+mesh = SubResource("Mesh_stripe")
+material_override = SubResource("Mat_stripe")
+
+[node name="Head" type="Node3D" parent="Model/Rig"]
+position = Vector3(0, 0.62, -0.4)
+
+[node name="Skull" type="MeshInstance3D" parent="Model/Rig/Head"]
+scale = Vector3(1.05, 0.92, 1)
+mesh = SubResource("Mesh_skull")
+material_override = SubResource("Mat_fur")
+
+[node name="Muzzle" type="MeshInstance3D" parent="Model/Rig/Head"]
+position = Vector3(0, -0.04, -0.095)
+scale = Vector3(1, 0.75, 0.9)
+mesh = SubResource("Mesh_muzzle")
+material_override = SubResource("Mat_belly")
+
+[node name="Nose" type="MeshInstance3D" parent="Model/Rig/Head"]
+position = Vector3(0, -0.022, -0.15)
+mesh = SubResource("Mesh_nose")
+material_override = SubResource("Mat_pink")
+
+[node name="EyeL" type="MeshInstance3D" parent="Model/Rig/Head"]
+position = Vector3(-0.058, 0.03, -0.095)
+mesh = SubResource("Mesh_eye")
+material_override = SubResource("Mat_eye")
+
+[node name="Pupil" type="MeshInstance3D" parent="Model/Rig/Head/EyeL"]
+position = Vector3(0, 0, -0.02)
+scale = Vector3(0.4, 1, 0.4)
+mesh = SubResource("Mesh_pupil")
+material_override = SubResource("Mat_dark")
+
+[node name="EyeR" type="MeshInstance3D" parent="Model/Rig/Head"]
+position = Vector3(0.058, 0.03, -0.095)
+mesh = SubResource("Mesh_eye")
+material_override = SubResource("Mat_eye")
+
+[node name="Pupil" type="MeshInstance3D" parent="Model/Rig/Head/EyeR"]
+position = Vector3(0, 0, -0.02)
+scale = Vector3(0.4, 1, 0.4)
+mesh = SubResource("Mesh_pupil")
+material_override = SubResource("Mat_dark")
+
+[node name="EarL" type="MeshInstance3D" parent="Model/Rig/Head"]
+position = Vector3(-0.075, 0.125, -0.01)
+rotation_degrees = Vector3(0, 0, 12)
+mesh = SubResource("Mesh_ear")
+material_override = SubResource("Mat_fur")
+
+[node name="Inner" type="MeshInstance3D" parent="Model/Rig/Head/EarL"]
+position = Vector3(0, -0.01, -0.012)
+mesh = SubResource("Mesh_ear_inner")
+material_override = SubResource("Mat_pink")
+
+[node name="EarR" type="MeshInstance3D" parent="Model/Rig/Head"]
+position = Vector3(0.075, 0.125, -0.01)
+rotation_degrees = Vector3(0, 0, -12)
+mesh = SubResource("Mesh_ear")
+material_override = SubResource("Mat_fur")
+
+[node name="Inner" type="MeshInstance3D" parent="Model/Rig/Head/EarR"]
+position = Vector3(0, -0.01, -0.012)
+mesh = SubResource("Mesh_ear_inner")
+material_override = SubResource("Mat_pink")
+
+[node name="WhiskL1" type="MeshInstance3D" parent="Model/Rig/Head"]
+position = Vector3(-0.11, -0.04, -0.12)
+rotation_degrees = Vector3(0, 15, 6)
+mesh = SubResource("Mesh_whisker")
+material_override = SubResource("Mat_belly")
+
+[node name="WhiskL2" type="MeshInstance3D" parent="Model/Rig/Head"]
+position = Vector3(-0.11, -0.055, -0.115)
+rotation_degrees = Vector3(0, 8, -8)
+mesh = SubResource("Mesh_whisker")
+material_override = SubResource("Mat_belly")
+
+[node name="WhiskR1" type="MeshInstance3D" parent="Model/Rig/Head"]
+position = Vector3(0.11, -0.04, -0.12)
+rotation_degrees = Vector3(0, -15, -6)
+mesh = SubResource("Mesh_whisker")
+material_override = SubResource("Mat_belly")
+
+[node name="WhiskR2" type="MeshInstance3D" parent="Model/Rig/Head"]
+position = Vector3(0.11, -0.055, -0.115)
+rotation_degrees = Vector3(0, -8, 8)
+mesh = SubResource("Mesh_whisker")
+material_override = SubResource("Mat_belly")
+
+[node name="LegFL" type="Node3D" parent="Model/Rig"]
+position = Vector3(-0.1, 0.42, -0.2)
+
+[node name="Upper" type="MeshInstance3D" parent="Model/Rig/LegFL"]
+position = Vector3(0, -0.1, 0)
+mesh = SubResource("Mesh_upper_f")
+material_override = SubResource("Mat_fur")
+
+[node name="Lower" type="Node3D" parent="Model/Rig/LegFL"]
+position = Vector3(0, -0.2, 0)
+
+[node name="Shin" type="MeshInstance3D" parent="Model/Rig/LegFL/Lower"]
+position = Vector3(0, -0.095, 0)
+mesh = SubResource("Mesh_shin")
+material_override = SubResource("Mat_belly")
+
+[node name="Paw" type="MeshInstance3D" parent="Model/Rig/LegFL/Lower"]
+position = Vector3(0, -0.19, -0.012)
+scale = Vector3(1, 0.55, 1.3)
+mesh = SubResource("Mesh_paw")
+material_override = SubResource("Mat_belly")
+
+[node name="LegFR" type="Node3D" parent="Model/Rig"]
+position = Vector3(0.1, 0.42, -0.2)
+
+[node name="Upper" type="MeshInstance3D" parent="Model/Rig/LegFR"]
+position = Vector3(0, -0.1, 0)
+mesh = SubResource("Mesh_upper_f")
+material_override = SubResource("Mat_fur")
+
+[node name="Lower" type="Node3D" parent="Model/Rig/LegFR"]
+position = Vector3(0, -0.2, 0)
+
+[node name="Shin" type="MeshInstance3D" parent="Model/Rig/LegFR/Lower"]
+position = Vector3(0, -0.095, 0)
+mesh = SubResource("Mesh_shin")
+material_override = SubResource("Mat_belly")
+
+[node name="Paw" type="MeshInstance3D" parent="Model/Rig/LegFR/Lower"]
+position = Vector3(0, -0.19, -0.012)
+scale = Vector3(1, 0.55, 1.3)
+mesh = SubResource("Mesh_paw")
+material_override = SubResource("Mat_belly")
+
+[node name="LegBL" type="Node3D" parent="Model/Rig"]
+position = Vector3(-0.105, 0.42, 0.28)
+
+[node name="Upper" type="MeshInstance3D" parent="Model/Rig/LegBL"]
+position = Vector3(0, -0.1, 0)
+mesh = SubResource("Mesh_upper_b")
+material_override = SubResource("Mat_fur")
+
+[node name="Lower" type="Node3D" parent="Model/Rig/LegBL"]
+position = Vector3(0, -0.2, 0)
+
+[node name="Shin" type="MeshInstance3D" parent="Model/Rig/LegBL/Lower"]
+position = Vector3(0, -0.095, 0)
+mesh = SubResource("Mesh_shin")
+material_override = SubResource("Mat_belly")
+
+[node name="Paw" type="MeshInstance3D" parent="Model/Rig/LegBL/Lower"]
+position = Vector3(0, -0.19, -0.012)
+scale = Vector3(1, 0.55, 1.3)
+mesh = SubResource("Mesh_paw")
+material_override = SubResource("Mat_belly")
+
+[node name="LegBR" type="Node3D" parent="Model/Rig"]
+position = Vector3(0.105, 0.42, 0.28)
+
+[node name="Upper" type="MeshInstance3D" parent="Model/Rig/LegBR"]
+position = Vector3(0, -0.1, 0)
+mesh = SubResource("Mesh_upper_b")
+material_override = SubResource("Mat_fur")
+
+[node name="Lower" type="Node3D" parent="Model/Rig/LegBR"]
+position = Vector3(0, -0.2, 0)
+
+[node name="Shin" type="MeshInstance3D" parent="Model/Rig/LegBR/Lower"]
+position = Vector3(0, -0.095, 0)
+mesh = SubResource("Mesh_shin")
+material_override = SubResource("Mat_belly")
+
+[node name="Paw" type="MeshInstance3D" parent="Model/Rig/LegBR/Lower"]
+position = Vector3(0, -0.19, -0.012)
+scale = Vector3(1, 0.55, 1.3)
+mesh = SubResource("Mesh_paw")
+material_override = SubResource("Mat_belly")
+
+[node name="Tail1" type="Node3D" parent="Model/Rig"]
+position = Vector3(0, 0.5, 0.4)
+rotation_degrees = Vector3(-20, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Model/Rig/Tail1"]
+position = Vector3(0, 0, 0.075)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("Mesh_tail")
+material_override = SubResource("Mat_fur")
+
+[node name="Tail2" type="Node3D" parent="Model/Rig/Tail1"]
+position = Vector3(0, 0, 0.15)
+rotation_degrees = Vector3(-12, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Model/Rig/Tail1/Tail2"]
+position = Vector3(0, 0, 0.075)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("Mesh_tail")
+material_override = SubResource("Mat_stripe")
+
+[node name="Tail3" type="Node3D" parent="Model/Rig/Tail1/Tail2"]
+position = Vector3(0, 0, 0.15)
+rotation_degrees = Vector3(-12, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Model/Rig/Tail1/Tail2/Tail3"]
+position = Vector3(0, 0, 0.075)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("Mesh_tail")
+material_override = SubResource("Mat_fur")
+
+[node name="Tail4" type="Node3D" parent="Model/Rig/Tail1/Tail2/Tail3"]
+position = Vector3(0, 0, 0.15)
+rotation_degrees = Vector3(-12, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Model/Rig/Tail1/Tail2/Tail3/Tail4"]
+position = Vector3(0, 0, 0.075)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("Mesh_tail")
+material_override = SubResource("Mat_stripe")
+
+[node name="CameraPivot" type="Node3D" parent="."]
+position = Vector3(0, 0.65, 0)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraPivot"]
+shape = SubResource("Shape_arm")
+spring_length = 2.4
+margin = 0.1
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot/SpringArm3D"]
+fov = 75.0
+near = 0.05
+far = 120.0
+
+[node name="ClawHitbox" type="Area3D" parent="."]
+position = Vector3(0, 0.35, -0.8)
+collision_layer = 0
+collision_mask = 2
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ClawHitbox"]
+shape = SubResource("Shape_claw")
+
+[node name="SwipeFX" type="MeshInstance3D" parent="."]
+visible = false
+position = Vector3(0, 0.4, -0.75)
+cast_shadow = 0
+mesh = SubResource("Mesh_swipe")
+material_override = SubResource("Mat_swipe")
+
+[node name="FocusFX" type="CanvasLayer" parent="."]
+layer = 1
+
+[node name="FocusRect" type="ColorRect" parent="FocusFX"]
+visible = false
+material = SubResource("Mat_focus")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HUD" type="CanvasLayer" parent="."]
+layer = 5
+
+[node name="ScentOverlay" type="Control" parent="HUD"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_scent")
+
+[node name="HintLabel" type="Label" parent="HUD"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -450.0
+offset_top = -50.0
+offset_right = 450.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1

@@ -1,0 +1,163 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/props/exit_door.gd" id="1_door"]
+[ext_resource type="Shader" path="res://shaders/cheese_aura.gdshader" id="2_aura"]
+
+[sub_resource type="BoxShape3D" id="Shape_leaf"]
+size = Vector3(1.48, 2.4, 0.12)
+
+[sub_resource type="BoxShape3D" id="Shape_zone"]
+size = Vector3(3.0, 2.4, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="Mat_steel"]
+albedo_color = Color(0.2, 0.22, 0.26, 1)
+metallic = 0.4
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="Mat_gold"]
+albedo_color = Color(1, 0.78, 0.32, 1)
+metallic = 0.6
+roughness = 0.35
+
+[sub_resource type="StandardMaterial3D" id="Mat_lamp_closed"]
+shading_mode = 0
+albedo_color = Color(1, 0.15, 0.1, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_lamp_open"]
+shading_mode = 0
+albedo_color = Color(0.2, 1, 0.3, 1)
+
+[sub_resource type="ShaderMaterial" id="Mat_beacon"]
+render_priority = 1
+shader = ExtResource("2_aura")
+shader_parameter/aura_color = Color(0.3, 1, 0.45, 1)
+shader_parameter/intensity = 1.5
+shader_parameter/beam_height = 7.0
+shader_parameter/pulse_speed = 2.0
+
+[sub_resource type="BoxMesh" id="Mesh_plate"]
+size = Vector3(1.48, 2.36, 0.06)
+
+[sub_resource type="BoxMesh" id="Mesh_bar"]
+size = Vector3(1.48, 0.07, 0.1)
+
+[sub_resource type="BoxMesh" id="Mesh_handle"]
+size = Vector3(0.06, 0.4, 0.08)
+
+[sub_resource type="BoxMesh" id="Mesh_lamp"]
+size = Vector3(0.7, 0.1, 0.06)
+
+[sub_resource type="CylinderMesh" id="Mesh_beacon"]
+top_radius = 0.15
+bottom_radius = 1.6
+height = 7.0
+radial_segments = 16
+rings = 1
+cap_top = false
+cap_bottom = false
+
+[node name="ExitDoor" type="Node3D"]
+script = ExtResource("1_door")
+lamp_closed = SubResource("Mat_lamp_closed")
+lamp_open = SubResource("Mat_lamp_open")
+
+[node name="LeftHinge" type="Node3D" parent="."]
+position = Vector3(-1.5, 0, 0)
+
+[node name="Leaf" type="AnimatableBody3D" parent="LeftHinge"]
+position = Vector3(0.74, 1.2, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="LeftHinge/Leaf"]
+shape = SubResource("Shape_leaf")
+
+[node name="Plate" type="MeshInstance3D" parent="LeftHinge/Leaf"]
+mesh = SubResource("Mesh_plate")
+material_override = SubResource("Mat_steel")
+
+[node name="BarTop" type="MeshInstance3D" parent="LeftHinge/Leaf"]
+position = Vector3(0, 0.95, 0.01)
+mesh = SubResource("Mesh_bar")
+material_override = SubResource("Mat_gold")
+
+[node name="BarMid" type="MeshInstance3D" parent="LeftHinge/Leaf"]
+position = Vector3(0, 0, 0.01)
+mesh = SubResource("Mesh_bar")
+material_override = SubResource("Mat_gold")
+
+[node name="BarLow" type="MeshInstance3D" parent="LeftHinge/Leaf"]
+position = Vector3(0, -0.95, 0.01)
+mesh = SubResource("Mesh_bar")
+material_override = SubResource("Mat_gold")
+
+[node name="Handle" type="MeshInstance3D" parent="LeftHinge/Leaf"]
+position = Vector3(0.6, 0, -0.07)
+mesh = SubResource("Mesh_handle")
+material_override = SubResource("Mat_gold")
+
+[node name="RightHinge" type="Node3D" parent="."]
+position = Vector3(1.5, 0, 0)
+
+[node name="Leaf" type="AnimatableBody3D" parent="RightHinge"]
+position = Vector3(-0.74, 1.2, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="RightHinge/Leaf"]
+shape = SubResource("Shape_leaf")
+
+[node name="Plate" type="MeshInstance3D" parent="RightHinge/Leaf"]
+mesh = SubResource("Mesh_plate")
+material_override = SubResource("Mat_steel")
+
+[node name="BarTop" type="MeshInstance3D" parent="RightHinge/Leaf"]
+position = Vector3(0, 0.95, 0.01)
+mesh = SubResource("Mesh_bar")
+material_override = SubResource("Mat_gold")
+
+[node name="BarMid" type="MeshInstance3D" parent="RightHinge/Leaf"]
+position = Vector3(0, 0, 0.01)
+mesh = SubResource("Mesh_bar")
+material_override = SubResource("Mat_gold")
+
+[node name="BarLow" type="MeshInstance3D" parent="RightHinge/Leaf"]
+position = Vector3(0, -0.95, 0.01)
+mesh = SubResource("Mesh_bar")
+material_override = SubResource("Mat_gold")
+
+[node name="Handle" type="MeshInstance3D" parent="RightHinge/Leaf"]
+position = Vector3(-0.6, 0, -0.07)
+mesh = SubResource("Mesh_handle")
+material_override = SubResource("Mat_gold")
+
+[node name="Sign" type="Label3D" parent="."]
+position = Vector3(0, 2.75, -0.23)
+rotation_degrees = Vector3(0, 180, 0)
+pixel_size = 0.006
+modulate = Color(1, 0.84, 0.15, 1)
+outline_modulate = Color(0.1, 0.06, 0, 1)
+text = "SALIDA"
+font_size = 48
+outline_size = 8
+
+[node name="Lamp" type="MeshInstance3D" parent="."]
+position = Vector3(0, 3.05, -0.23)
+mesh = SubResource("Mesh_lamp")
+material_override = SubResource("Mat_lamp_closed")
+
+[node name="Beacon" type="MeshInstance3D" parent="."]
+visible = false
+position = Vector3(0, 3.5, -1.2)
+cast_shadow = 0
+mesh = SubResource("Mesh_beacon")
+material_override = SubResource("Mat_beacon")
+
+[node name="ExitZone" type="Area3D" parent="."]
+position = Vector3(0, 1.2, 0.75)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="Shape" type="CollisionShape3D" parent="ExitZone"]
+shape = SubResource("Shape_zone")

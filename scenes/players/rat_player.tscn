@@ -1,0 +1,422 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/players/rat_player.gd" id="1_rat"]
+[ext_resource type="Script" path="res://scripts/players/quadruped_animator.gd" id="2_anim"]
+
+[sub_resource type="CapsuleShape3D" id="Shape_rat"]
+radius = 0.15
+height = 0.4
+
+[sub_resource type="SphereShape3D" id="Shape_interact"]
+radius = 0.7
+
+[sub_resource type="SphereShape3D" id="Shape_arm"]
+radius = 0.08
+
+[sub_resource type="StandardMaterial3D" id="Mat_fur"]
+albedo_color = Color(0.5, 0.46, 0.43, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_skin"]
+albedo_color = Color(0.92, 0.62, 0.66, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_dark"]
+albedo_color = Color(0.04, 0.03, 0.04, 1)
+roughness = 0.2
+
+[sub_resource type="StandardMaterial3D" id="Mat_tooth"]
+albedo_color = Color(0.96, 0.93, 0.8, 1)
+roughness = 0.5
+
+[sub_resource type="SphereMesh" id="Mesh_body"]
+radius = 0.1
+height = 0.2
+radial_segments = 12
+rings = 6
+
+[sub_resource type="SphereMesh" id="Mesh_haunch"]
+radius = 0.095
+height = 0.19
+radial_segments = 12
+rings = 6
+
+[sub_resource type="SphereMesh" id="Mesh_skull"]
+radius = 0.07
+height = 0.14
+radial_segments = 12
+rings = 6
+
+[sub_resource type="CylinderMesh" id="Mesh_snout"]
+top_radius = 0.012
+bottom_radius = 0.045
+height = 0.11
+radial_segments = 8
+rings = 1
+
+[sub_resource type="SphereMesh" id="Mesh_nose"]
+radius = 0.02
+height = 0.04
+radial_segments = 6
+rings = 3
+
+[sub_resource type="SphereMesh" id="Mesh_eye"]
+radius = 0.014
+height = 0.028
+radial_segments = 6
+rings = 3
+
+[sub_resource type="SphereMesh" id="Mesh_ear"]
+radius = 0.04
+height = 0.08
+radial_segments = 8
+rings = 4
+
+[sub_resource type="BoxMesh" id="Mesh_tooth"]
+size = Vector3(0.025, 0.022, 0.008)
+
+[sub_resource type="BoxMesh" id="Mesh_whisker"]
+size = Vector3(0.1, 0.003, 0.003)
+
+[sub_resource type="BoxMesh" id="Mesh_leg_f"]
+size = Vector3(0.032, 0.1, 0.032)
+
+[sub_resource type="BoxMesh" id="Mesh_leg_b"]
+size = Vector3(0.042, 0.1, 0.042)
+
+[sub_resource type="CylinderMesh" id="Mesh_tail1"]
+top_radius = 0.011
+bottom_radius = 0.014
+height = 0.15
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Mesh_tail2"]
+top_radius = 0.008
+bottom_radius = 0.011
+height = 0.15
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Mesh_tail3"]
+top_radius = 0.005
+bottom_radius = 0.008
+height = 0.15
+radial_segments = 6
+rings = 1
+
+[sub_resource type="SceneReplicationConfig" id="Repl_rat"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+properties/2/path = NodePath(".:velocity")
+properties/2/spawn = true
+properties/2/replication_mode = 1
+properties/3/path = NodePath(".:grounded")
+properties/3/spawn = true
+properties/3/replication_mode = 2
+properties/4/path = NodePath(".:is_sprinting")
+properties/4/spawn = true
+properties/4/replication_mode = 2
+properties/5/path = NodePath(".:is_disarming")
+properties/5/spawn = true
+properties/5/replication_mode = 2
+properties/6/path = NodePath(".:stuck_flag")
+properties/6/spawn = true
+properties/6/replication_mode = 2
+properties/7/path = NodePath(".:cheese_count")
+properties/7/spawn = true
+properties/7/replication_mode = 2
+
+[node name="RatPlayer" type="CharacterBody3D" groups=["rats"]]
+collision_layer = 2
+collision_mask = 1
+floor_snap_length = 0.3
+script = ExtResource("1_rat")
+walk_speed = 5.5
+acceleration = 45.0
+air_acceleration = 14.0
+
+[node name="Sync" type="MultiplayerSynchronizer" parent="."]
+replication_config = SubResource("Repl_rat")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.2, 0)
+shape = SubResource("Shape_rat")
+
+[node name="Model" type="Node3D" parent="."]
+script = ExtResource("2_anim")
+stride_length = 1.0
+leg_swing_walk = 0.55
+leg_swing_run = 0.95
+foot_lift = 0.02
+run_speed = 8.0
+body_bob = 0.01
+lean_run = 0.18
+crouch_drop = 0.0
+tail_wave = 0.25
+tail_wave_speed = 3.0
+
+[node name="Rig" type="Node3D" parent="Model"]
+
+[node name="Body" type="MeshInstance3D" parent="Model/Rig"]
+position = Vector3(0, 0.135, 0.01)
+scale = Vector3(1, 0.95, 1.75)
+mesh = SubResource("Mesh_body")
+material_override = SubResource("Mat_fur")
+
+[node name="Haunch" type="MeshInstance3D" parent="Model/Rig"]
+position = Vector3(0, 0.13, 0.1)
+scale = Vector3(1.05, 1, 1.1)
+mesh = SubResource("Mesh_haunch")
+material_override = SubResource("Mat_fur")
+
+[node name="Head" type="Node3D" parent="Model/Rig"]
+position = Vector3(0, 0.15, -0.19)
+
+[node name="Skull" type="MeshInstance3D" parent="Model/Rig/Head"]
+scale = Vector3(1, 0.95, 1.2)
+mesh = SubResource("Mesh_skull")
+material_override = SubResource("Mat_fur")
+
+[node name="Snout" type="MeshInstance3D" parent="Model/Rig/Head"]
+position = Vector3(0, -0.015, -0.085)
+rotation_degrees = Vector3(-90, 0, 0)
+mesh = SubResource("Mesh_snout")
+material_override = SubResource("Mat_fur")
+
+[node name="Nose" type="MeshInstance3D" parent="Model/Rig/Head"]
+position = Vector3(0, -0.012, -0.14)
+mesh = SubResource("Mesh_nose")
+material_override = SubResource("Mat_skin")
+
+[node name="EyeL" type="MeshInstance3D" parent="Model/Rig/Head"]
+position = Vector3(-0.045, 0.025, -0.05)
+mesh = SubResource("Mesh_eye")
+material_override = SubResource("Mat_dark")
+
+[node name="EyeR" type="MeshInstance3D" parent="Model/Rig/Head"]
+position = Vector3(0.045, 0.025, -0.05)
+mesh = SubResource("Mesh_eye")
+material_override = SubResource("Mat_dark")
+
+[node name="EarL" type="MeshInstance3D" parent="Model/Rig/Head"]
+position = Vector3(-0.05, 0.055, 0.025)
+rotation_degrees = Vector3(0, 30, 0)
+scale = Vector3(1, 1, 0.3)
+mesh = SubResource("Mesh_ear")
+material_override = SubResource("Mat_skin")
+
+[node name="EarR" type="MeshInstance3D" parent="Model/Rig/Head"]
+position = Vector3(0.05, 0.055, 0.025)
+rotation_degrees = Vector3(0, -30, 0)
+scale = Vector3(1, 1, 0.3)
+mesh = SubResource("Mesh_ear")
+material_override = SubResource("Mat_skin")
+
+[node name="Teeth" type="MeshInstance3D" parent="Model/Rig/Head"]
+position = Vector3(0, -0.045, -0.125)
+mesh = SubResource("Mesh_tooth")
+material_override = SubResource("Mat_tooth")
+
+[node name="WhiskL1" type="MeshInstance3D" parent="Model/Rig/Head"]
+position = Vector3(-0.1, -0.012, -0.12)
+rotation_degrees = Vector3(0, 20, 5)
+mesh = SubResource("Mesh_whisker")
+material_override = SubResource("Mat_tooth")
+
+[node name="WhiskL2" type="MeshInstance3D" parent="Model/Rig/Head"]
+position = Vector3(-0.1, -0.03, -0.115)
+rotation_degrees = Vector3(0, 10, -8)
+mesh = SubResource("Mesh_whisker")
+material_override = SubResource("Mat_tooth")
+
+[node name="WhiskR1" type="MeshInstance3D" parent="Model/Rig/Head"]
+position = Vector3(0.1, -0.012, -0.12)
+rotation_degrees = Vector3(0, -20, -5)
+mesh = SubResource("Mesh_whisker")
+material_override = SubResource("Mat_tooth")
+
+[node name="WhiskR2" type="MeshInstance3D" parent="Model/Rig/Head"]
+position = Vector3(0.1, -0.03, -0.115)
+rotation_degrees = Vector3(0, -10, 8)
+mesh = SubResource("Mesh_whisker")
+material_override = SubResource("Mat_tooth")
+
+[node name="LegFL" type="Node3D" parent="Model/Rig"]
+position = Vector3(-0.07, 0.1, -0.1)
+
+[node name="Mesh" type="MeshInstance3D" parent="Model/Rig/LegFL"]
+position = Vector3(0, -0.05, 0)
+mesh = SubResource("Mesh_leg_f")
+material_override = SubResource("Mat_skin")
+
+[node name="LegFR" type="Node3D" parent="Model/Rig"]
+position = Vector3(0.07, 0.1, -0.1)
+
+[node name="Mesh" type="MeshInstance3D" parent="Model/Rig/LegFR"]
+position = Vector3(0, -0.05, 0)
+mesh = SubResource("Mesh_leg_f")
+material_override = SubResource("Mat_skin")
+
+[node name="LegBL" type="Node3D" parent="Model/Rig"]
+position = Vector3(-0.075, 0.1, 0.11)
+
+[node name="Mesh" type="MeshInstance3D" parent="Model/Rig/LegBL"]
+position = Vector3(0, -0.05, 0)
+mesh = SubResource("Mesh_leg_b")
+material_override = SubResource("Mat_skin")
+
+[node name="LegBR" type="Node3D" parent="Model/Rig"]
+position = Vector3(0.075, 0.1, 0.11)
+
+[node name="Mesh" type="MeshInstance3D" parent="Model/Rig/LegBR"]
+position = Vector3(0, -0.05, 0)
+mesh = SubResource("Mesh_leg_b")
+material_override = SubResource("Mat_skin")
+
+[node name="Tail1" type="Node3D" parent="Model/Rig"]
+position = Vector3(0, 0.115, 0.185)
+rotation_degrees = Vector3(-10, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Model/Rig/Tail1"]
+position = Vector3(0, 0, 0.075)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("Mesh_tail1")
+material_override = SubResource("Mat_skin")
+
+[node name="Tail2" type="Node3D" parent="Model/Rig/Tail1"]
+position = Vector3(0, 0, 0.15)
+
+[node name="Mesh" type="MeshInstance3D" parent="Model/Rig/Tail1/Tail2"]
+position = Vector3(0, 0, 0.075)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("Mesh_tail2")
+material_override = SubResource("Mat_skin")
+
+[node name="Tail3" type="Node3D" parent="Model/Rig/Tail1/Tail2"]
+position = Vector3(0, 0, 0.15)
+
+[node name="Mesh" type="MeshInstance3D" parent="Model/Rig/Tail1/Tail2/Tail3"]
+position = Vector3(0, 0, 0.075)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("Mesh_tail3")
+material_override = SubResource("Mat_skin")
+
+[node name="CameraPivot" type="Node3D" parent="."]
+position = Vector3(0, 0.3, 0)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraPivot"]
+shape = SubResource("Shape_arm")
+spring_length = 1.6
+margin = 0.05
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot/SpringArm3D"]
+fov = 75.0
+near = 0.04
+far = 120.0
+
+[node name="InteractArea" type="Area3D" parent="."]
+position = Vector3(0, 0.2, -0.15)
+collision_layer = 0
+collision_mask = 8
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractArea"]
+shape = SubResource("Shape_interact")
+
+[node name="Squeak" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(0, 0.2, 0)
+volume_db = 3.0
+unit_size = 6.0
+max_distance = 40.0
+max_polyphony = 2
+attenuation_filter_cutoff_hz = 20500.0
+
+[node name="HUD" type="CanvasLayer" parent="."]
+layer = 5
+
+[node name="CheeseLabel" type="Label" parent="HUD"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -380.0
+offset_top = 14.0
+offset_right = -20.0
+offset_bottom = 54.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(1, 0.93, 0.55, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 28
+text = "Quesos: 0"
+horizontal_alignment = 2
+
+[node name="KingBanner" type="Label" parent="HUD"]
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -400.0
+offset_top = 250.0
+offset_right = 400.0
+offset_bottom = 320.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.84, 0.15, 1)
+theme_override_colors/font_outline_color = Color(0.35, 0.2, 0, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 52
+text = "¡ERES EL REY RATA!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StaminaBar" type="ProgressBar" parent="HUD"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -150.0
+offset_top = -46.0
+offset_right = 150.0
+offset_bottom = -26.0
+grow_horizontal = 2
+grow_vertical = 0
+value = 100.0
+show_percentage = false
+
+[node name="Prompt" type="Label" parent="HUD"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = 70.0
+offset_right = 300.0
+offset_bottom = 105.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+
+[node name="DisarmBar" type="ProgressBar" parent="HUD"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -90.0
+offset_top = 112.0
+offset_right = 90.0
+offset_bottom = 128.0
+grow_horizontal = 2
+grow_vertical = 2
+max_value = 2.0
+show_percentage = false

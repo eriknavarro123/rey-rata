@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/props/glue_trap.gd" id="1_trap"]
+
+[sub_resource type="BoxShape3D" id="Shape_trap"]
+size = Vector3(0.5, 0.25, 0.4)
+
+[sub_resource type="BoxMesh" id="Mesh_trap"]
+size = Vector3(0.5, 0.03, 0.4)
+
+[sub_resource type="StandardMaterial3D" id="Mat_trap"]
+albedo_color = Color(0.95, 0.78, 0.18, 1)
+roughness = 0.3
+emission_enabled = true
+emission = Color(0.55, 0.38, 0.05, 1)
+
+[node name="GlueTrap" type="Area3D"]
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("1_trap")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.125, 0)
+shape = SubResource("Shape_trap")
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.015, 0)
+mesh = SubResource("Mesh_trap")
+material_override = SubResource("Mat_trap")

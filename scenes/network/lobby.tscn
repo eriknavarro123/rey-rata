@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://bn1s55u2xmbl"]
+
+[ext_resource type="Script" uid="uid://bh7tyq30yb2iw" path="res://scripts/network/lobby.gd" id="1_lobby"]
+
+[node name="Lobby" type="Control" unique_id=1278747501]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_lobby")

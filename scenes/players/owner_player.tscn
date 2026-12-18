@@ -1,0 +1,721 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/players/owner_player.gd" id="1_owner"]
+[ext_resource type="Script" path="res://scripts/players/owner_body_animator.gd" id="2_body"]
+[ext_resource type="Script" path="res://scripts/players/owner_view_animator.gd" id="3_view"]
+
+[sub_resource type="CapsuleShape3D" id="Shape_owner"]
+radius = 0.35
+height = 1.8
+
+[sub_resource type="BoxShape3D" id="Shape_broom_hit"]
+size = Vector3(1.4, 1.5, 1.4)
+
+[sub_resource type="StandardMaterial3D" id="Mat_wood"]
+shading_mode = 0
+albedo_color = Color(0.62, 0.45, 0.28, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_straw"]
+shading_mode = 0
+albedo_color = Color(0.9, 0.75, 0.38, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_dark"]
+shading_mode = 0
+albedo_color = Color(0.22, 0.23, 0.26, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_lens"]
+shading_mode = 0
+albedo_color = Color(1, 0.95, 0.6, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_yellow"]
+shading_mode = 0
+albedo_color = Color(0.95, 0.78, 0.18, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_red"]
+shading_mode = 0
+albedo_color = Color(0.82, 0.18, 0.16, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_sleeve"]
+shading_mode = 0
+albedo_color = Color(0.55, 0.15, 0.18, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_glove"]
+shading_mode = 0
+albedo_color = Color(0.95, 0.85, 0.15, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_cone"]
+transparency = 1
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(0.7, 0.9, 1, 0.14)
+
+[sub_resource type="StandardMaterial3D" id="W_robe"]
+albedo_color = Color(0.55, 0.15, 0.18, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="W_pants"]
+albedo_color = Color(0.3, 0.33, 0.45, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="W_skin"]
+albedo_color = Color(0.95, 0.76, 0.62, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="W_hair"]
+albedo_color = Color(0.78, 0.78, 0.8, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="W_glove"]
+albedo_color = Color(0.95, 0.85, 0.15, 1)
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="W_slipper"]
+albedo_color = Color(0.4, 0.25, 0.15, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="W_dark"]
+albedo_color = Color(0.08, 0.08, 0.1, 1)
+roughness = 0.4
+
+[sub_resource type="StandardMaterial3D" id="W_wood"]
+albedo_color = Color(0.62, 0.45, 0.28, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="W_straw"]
+albedo_color = Color(0.9, 0.75, 0.38, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="W_metal"]
+albedo_color = Color(0.22, 0.23, 0.26, 1)
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="W_red"]
+albedo_color = Color(0.82, 0.18, 0.16, 1)
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="W_yellow"]
+albedo_color = Color(0.95, 0.78, 0.18, 1)
+roughness = 0.4
+
+[sub_resource type="StandardMaterial3D" id="W_lens"]
+albedo_color = Color(1, 0.95, 0.6, 1)
+emission_enabled = true
+emission = Color(0.9, 0.85, 0.4, 1)
+
+[sub_resource type="CylinderMesh" id="Mesh_handle"]
+top_radius = 0.013
+bottom_radius = 0.013
+height = 1.0
+radial_segments = 6
+rings = 1
+
+[sub_resource type="BoxMesh" id="Mesh_bristles"]
+size = Vector3(0.24, 0.16, 0.07)
+
+[sub_resource type="CylinderMesh" id="Mesh_flash_body"]
+top_radius = 0.035
+bottom_radius = 0.035
+height = 0.26
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Mesh_flash_head"]
+top_radius = 0.055
+bottom_radius = 0.04
+height = 0.07
+radial_segments = 8
+rings = 1
+
+[sub_resource type="BoxMesh" id="Mesh_trap_model"]
+size = Vector3(0.32, 0.03, 0.22)
+
+[sub_resource type="CylinderMesh" id="Mesh_vac_body"]
+top_radius = 0.075
+bottom_radius = 0.075
+height = 0.32
+radial_segments = 8
+rings = 1
+
+[sub_resource type="BoxMesh" id="Mesh_vac_nozzle"]
+size = Vector3(0.18, 0.04, 0.1)
+
+[sub_resource type="BoxMesh" id="Mesh_ghost"]
+size = Vector3(0.5, 0.03, 0.4)
+
+[sub_resource type="CylinderMesh" id="Mesh_cone"]
+top_radius = 1.7
+bottom_radius = 0.02
+height = 3.2
+radial_segments = 16
+rings = 1
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="SphereMesh" id="Mesh_glove"]
+radius = 0.045
+height = 0.09
+radial_segments = 8
+rings = 4
+
+[sub_resource type="CylinderMesh" id="Mesh_arm"]
+top_radius = 0.04
+bottom_radius = 0.045
+height = 1.0
+radial_segments = 8
+rings = 1
+
+[sub_resource type="BoxMesh" id="Mesh_torso"]
+size = Vector3(0.46, 0.6, 0.26)
+
+[sub_resource type="SphereMesh" id="Mesh_skull"]
+radius = 0.115
+height = 0.23
+radial_segments = 12
+rings = 6
+
+[sub_resource type="SphereMesh" id="Mesh_hair"]
+radius = 0.12
+height = 0.24
+radial_segments = 10
+rings = 5
+
+[sub_resource type="BoxMesh" id="Mesh_nose"]
+size = Vector3(0.03, 0.035, 0.04)
+
+[sub_resource type="SphereMesh" id="Mesh_eye"]
+radius = 0.015
+height = 0.03
+radial_segments = 6
+rings = 3
+
+[sub_resource type="BoxMesh" id="Mesh_brow"]
+size = Vector3(0.06, 0.012, 0.012)
+
+[sub_resource type="BoxMesh" id="Mesh_stache"]
+size = Vector3(0.09, 0.02, 0.03)
+
+[sub_resource type="BoxMesh" id="Mesh_arm_upper"]
+size = Vector3(0.11, 0.3, 0.11)
+
+[sub_resource type="BoxMesh" id="Mesh_arm_fore"]
+size = Vector3(0.1, 0.28, 0.1)
+
+[sub_resource type="SphereMesh" id="Mesh_hand"]
+radius = 0.055
+height = 0.11
+radial_segments = 8
+rings = 4
+
+[sub_resource type="BoxMesh" id="Mesh_thigh"]
+size = Vector3(0.17, 0.45, 0.18)
+
+[sub_resource type="BoxMesh" id="Mesh_shin"]
+size = Vector3(0.15, 0.4, 0.16)
+
+[sub_resource type="BoxMesh" id="Mesh_slipper"]
+size = Vector3(0.16, 0.07, 0.27)
+
+[sub_resource type="CylinderMesh" id="Mesh_wbroom_handle"]
+top_radius = 0.015
+bottom_radius = 0.015
+height = 1.5
+radial_segments = 6
+rings = 1
+
+[sub_resource type="BoxMesh" id="Mesh_wbroom_bristles"]
+size = Vector3(0.28, 0.2, 0.07)
+
+[sub_resource type="CylinderMesh" id="Mesh_wflash_body"]
+top_radius = 0.035
+bottom_radius = 0.035
+height = 0.26
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Mesh_wflash_head"]
+top_radius = 0.055
+bottom_radius = 0.04
+height = 0.06
+radial_segments = 8
+rings = 1
+
+[sub_resource type="BoxMesh" id="Mesh_wtrap"]
+size = Vector3(0.3, 0.03, 0.2)
+
+[sub_resource type="CylinderMesh" id="Mesh_wvac_body"]
+top_radius = 0.07
+bottom_radius = 0.07
+height = 0.36
+radial_segments = 8
+rings = 1
+
+[sub_resource type="BoxMesh" id="Mesh_wvac_nozzle"]
+size = Vector3(0.16, 0.05, 0.12)
+
+[sub_resource type="SceneReplicationConfig" id="Repl_owner"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+properties/2/path = NodePath(".:velocity")
+properties/2/spawn = true
+properties/2/replication_mode = 1
+properties/3/path = NodePath("CameraPivot:rotation")
+properties/3/spawn = true
+properties/3/replication_mode = 1
+properties/4/path = NodePath(".:grounded")
+properties/4/spawn = true
+properties/4/replication_mode = 2
+properties/5/path = NodePath(".:net_tool")
+properties/5/spawn = true
+properties/5/replication_mode = 2
+properties/6/path = NodePath(".:flash_on")
+properties/6/spawn = true
+properties/6/replication_mode = 2
+properties/7/path = NodePath(".:vacuum_active")
+properties/7/spawn = true
+properties/7/replication_mode = 2
+
+[node name="OwnerPlayer" type="CharacterBody3D" groups=["owner", "hunters"]]
+collision_layer = 4
+collision_mask = 1
+floor_snap_length = 0.35
+script = ExtResource("1_owner")
+walk_speed = 4.2
+acceleration = 28.0
+air_acceleration = 6.0
+
+[node name="Sync" type="MultiplayerSynchronizer" parent="."]
+replication_config = SubResource("Repl_owner")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.9, 0)
+shape = SubResource("Shape_owner")
+
+[node name="Body" type="Node3D" parent="."]
+script = ExtResource("2_body")
+
+[node name="Hips" type="Node3D" parent="Body"]
+position = Vector3(0, 0.9, 0)
+
+[node name="Upper" type="Node3D" parent="Body/Hips"]
+
+[node name="Torso" type="MeshInstance3D" parent="Body/Hips/Upper"]
+position = Vector3(0, 0.3, 0)
+mesh = SubResource("Mesh_torso")
+material_override = SubResource("W_robe")
+
+[node name="Head" type="Node3D" parent="Body/Hips/Upper"]
+position = Vector3(0, 0.65, 0)
+
+[node name="Skull" type="MeshInstance3D" parent="Body/Hips/Upper/Head"]
+position = Vector3(0, 0.12, 0)
+mesh = SubResource("Mesh_skull")
+material_override = SubResource("W_skin")
+
+[node name="Hair" type="MeshInstance3D" parent="Body/Hips/Upper/Head"]
+position = Vector3(0, 0.19, 0.01)
+scale = Vector3(1, 0.55, 1.05)
+mesh = SubResource("Mesh_hair")
+material_override = SubResource("W_hair")
+
+[node name="Nose" type="MeshInstance3D" parent="Body/Hips/Upper/Head"]
+position = Vector3(0, 0.1, -0.115)
+mesh = SubResource("Mesh_nose")
+material_override = SubResource("W_skin")
+
+[node name="EyeL" type="MeshInstance3D" parent="Body/Hips/Upper/Head"]
+position = Vector3(-0.045, 0.14, -0.098)
+mesh = SubResource("Mesh_eye")
+material_override = SubResource("W_dark")
+
+[node name="EyeR" type="MeshInstance3D" parent="Body/Hips/Upper/Head"]
+position = Vector3(0.045, 0.14, -0.098)
+mesh = SubResource("Mesh_eye")
+material_override = SubResource("W_dark")
+
+[node name="BrowL" type="MeshInstance3D" parent="Body/Hips/Upper/Head"]
+position = Vector3(-0.045, 0.172, -0.105)
+rotation_degrees = Vector3(0, 0, -20)
+mesh = SubResource("Mesh_brow")
+material_override = SubResource("W_hair")
+
+[node name="BrowR" type="MeshInstance3D" parent="Body/Hips/Upper/Head"]
+position = Vector3(0.045, 0.172, -0.105)
+rotation_degrees = Vector3(0, 0, 20)
+mesh = SubResource("Mesh_brow")
+material_override = SubResource("W_hair")
+
+[node name="Mustache" type="MeshInstance3D" parent="Body/Hips/Upper/Head"]
+position = Vector3(0, 0.065, -0.112)
+mesh = SubResource("Mesh_stache")
+material_override = SubResource("W_hair")
+
+[node name="ArmL" type="Node3D" parent="Body/Hips/Upper"]
+position = Vector3(-0.29, 0.53, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Body/Hips/Upper/ArmL"]
+position = Vector3(0, -0.15, 0)
+mesh = SubResource("Mesh_arm_upper")
+material_override = SubResource("W_robe")
+
+[node name="Fore" type="Node3D" parent="Body/Hips/Upper/ArmL"]
+position = Vector3(0, -0.3, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Body/Hips/Upper/ArmL/Fore"]
+position = Vector3(0, -0.14, 0)
+mesh = SubResource("Mesh_arm_fore")
+material_override = SubResource("W_robe")
+
+[node name="Hand" type="MeshInstance3D" parent="Body/Hips/Upper/ArmL/Fore"]
+position = Vector3(0, -0.3, 0)
+mesh = SubResource("Mesh_hand")
+material_override = SubResource("W_glove")
+
+[node name="ArmR" type="Node3D" parent="Body/Hips/Upper"]
+position = Vector3(0.29, 0.53, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Body/Hips/Upper/ArmR"]
+position = Vector3(0, -0.15, 0)
+mesh = SubResource("Mesh_arm_upper")
+material_override = SubResource("W_robe")
+
+[node name="Fore" type="Node3D" parent="Body/Hips/Upper/ArmR"]
+position = Vector3(0, -0.3, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Body/Hips/Upper/ArmR/Fore"]
+position = Vector3(0, -0.14, 0)
+mesh = SubResource("Mesh_arm_fore")
+material_override = SubResource("W_robe")
+
+[node name="Hand" type="MeshInstance3D" parent="Body/Hips/Upper/ArmR/Fore"]
+position = Vector3(0, -0.3, 0)
+mesh = SubResource("Mesh_hand")
+material_override = SubResource("W_glove")
+
+[node name="ToolSocket" type="Node3D" parent="Body/Hips/Upper/ArmR/Fore"]
+position = Vector3(0, -0.3, 0)
+
+[node name="WBroom" type="Node3D" parent="Body/Hips/Upper/ArmR/Fore/ToolSocket"]
+rotation_degrees = Vector3(-43, 0, 0)
+
+[node name="Handle" type="MeshInstance3D" parent="Body/Hips/Upper/ArmR/Fore/ToolSocket/WBroom"]
+position = Vector3(0, -0.45, 0)
+mesh = SubResource("Mesh_wbroom_handle")
+material_override = SubResource("W_wood")
+
+[node name="Bristles" type="MeshInstance3D" parent="Body/Hips/Upper/ArmR/Fore/ToolSocket/WBroom"]
+position = Vector3(0, -1.2, 0)
+mesh = SubResource("Mesh_wbroom_bristles")
+material_override = SubResource("W_straw")
+
+[node name="WFlash" type="Node3D" parent="Body/Hips/Upper/ArmR/Fore/ToolSocket"]
+
+[node name="Body" type="MeshInstance3D" parent="Body/Hips/Upper/ArmR/Fore/ToolSocket/WFlash"]
+position = Vector3(0, -0.1, 0)
+mesh = SubResource("Mesh_wflash_body")
+material_override = SubResource("W_metal")
+
+[node name="Head" type="MeshInstance3D" parent="Body/Hips/Upper/ArmR/Fore/ToolSocket/WFlash"]
+position = Vector3(0, -0.25, 0)
+mesh = SubResource("Mesh_wflash_head")
+material_override = SubResource("W_lens")
+
+[node name="WTrap" type="Node3D" parent="Body/Hips/Upper/ArmR/Fore/ToolSocket"]
+
+[node name="Plate" type="MeshInstance3D" parent="Body/Hips/Upper/ArmR/Fore/ToolSocket/WTrap"]
+position = Vector3(0, -0.14, 0)
+mesh = SubResource("Mesh_wtrap")
+material_override = SubResource("W_yellow")
+
+[node name="WVacuum" type="Node3D" parent="Body/Hips/Upper/ArmR/Fore/ToolSocket"]
+
+[node name="Body" type="MeshInstance3D" parent="Body/Hips/Upper/ArmR/Fore/ToolSocket/WVacuum"]
+position = Vector3(0, -0.14, 0)
+mesh = SubResource("Mesh_wvac_body")
+material_override = SubResource("W_red")
+
+[node name="Nozzle" type="MeshInstance3D" parent="Body/Hips/Upper/ArmR/Fore/ToolSocket/WVacuum"]
+position = Vector3(0, -0.34, 0)
+mesh = SubResource("Mesh_wvac_nozzle")
+material_override = SubResource("W_metal")
+
+[node name="LegL" type="Node3D" parent="Body/Hips"]
+position = Vector3(-0.12, 0, 0)
+
+[node name="Thigh" type="MeshInstance3D" parent="Body/Hips/LegL"]
+position = Vector3(0, -0.225, 0)
+mesh = SubResource("Mesh_thigh")
+material_override = SubResource("W_pants")
+
+[node name="Shin" type="Node3D" parent="Body/Hips/LegL"]
+position = Vector3(0, -0.45, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Body/Hips/LegL/Shin"]
+position = Vector3(0, -0.2, 0)
+mesh = SubResource("Mesh_shin")
+material_override = SubResource("W_pants")
+
+[node name="Slipper" type="MeshInstance3D" parent="Body/Hips/LegL/Shin"]
+position = Vector3(0, -0.415, -0.04)
+mesh = SubResource("Mesh_slipper")
+material_override = SubResource("W_slipper")
+
+[node name="LegR" type="Node3D" parent="Body/Hips"]
+position = Vector3(0.12, 0, 0)
+
+[node name="Thigh" type="MeshInstance3D" parent="Body/Hips/LegR"]
+position = Vector3(0, -0.225, 0)
+mesh = SubResource("Mesh_thigh")
+material_override = SubResource("W_pants")
+
+[node name="Shin" type="Node3D" parent="Body/Hips/LegR"]
+position = Vector3(0, -0.45, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Body/Hips/LegR/Shin"]
+position = Vector3(0, -0.2, 0)
+mesh = SubResource("Mesh_shin")
+material_override = SubResource("W_pants")
+
+[node name="Slipper" type="MeshInstance3D" parent="Body/Hips/LegR/Shin"]
+position = Vector3(0, -0.415, -0.04)
+mesh = SubResource("Mesh_slipper")
+material_override = SubResource("W_slipper")
+
+[node name="CameraPivot" type="Node3D" parent="."]
+position = Vector3(0, 1.65, 0)
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot"]
+fov = 75.0
+near = 0.05
+far = 120.0
+
+[node name="Flashlight" type="SpotLight3D" parent="CameraPivot/Camera3D"]
+position = Vector3(0.15, -0.12, -0.2)
+light_color = Color(1, 0.96, 0.85, 1)
+light_energy = 4.0
+shadow_enabled = false
+spot_range = 14.0
+spot_attenuation = 0.9
+spot_angle = 24.0
+
+[node name="Tools" type="Node3D" parent="CameraPivot/Camera3D"]
+script = ExtResource("3_view")
+
+[node name="BroomModel" type="Node3D" parent="CameraPivot/Camera3D/Tools"]
+position = Vector3(0.3, -0.25, -0.6)
+
+[node name="Tilt" type="Node3D" parent="CameraPivot/Camera3D/Tools/BroomModel"]
+rotation_degrees = Vector3(50, 0, 0)
+
+[node name="Handle" type="MeshInstance3D" parent="CameraPivot/Camera3D/Tools/BroomModel/Tilt"]
+position = Vector3(0, 0.25, 0)
+mesh = SubResource("Mesh_handle")
+material_override = SubResource("Mat_wood")
+
+[node name="Bristles" type="MeshInstance3D" parent="CameraPivot/Camera3D/Tools/BroomModel/Tilt"]
+position = Vector3(0, -0.3, 0)
+mesh = SubResource("Mesh_bristles")
+material_override = SubResource("Mat_straw")
+
+[node name="HandR" type="Node3D" parent="CameraPivot/Camera3D/Tools/BroomModel/Tilt"]
+position = Vector3(0, 0.32, 0)
+
+[node name="Glove" type="MeshInstance3D" parent="CameraPivot/Camera3D/Tools/BroomModel/Tilt/HandR"]
+mesh = SubResource("Mesh_glove")
+material_override = SubResource("Mat_glove")
+
+[node name="HandL" type="Node3D" parent="CameraPivot/Camera3D/Tools/BroomModel/Tilt"]
+position = Vector3(0, 0.02, 0)
+
+[node name="Glove" type="MeshInstance3D" parent="CameraPivot/Camera3D/Tools/BroomModel/Tilt/HandL"]
+mesh = SubResource("Mesh_glove")
+material_override = SubResource("Mat_glove")
+
+[node name="FlashlightModel" type="Node3D" parent="CameraPivot/Camera3D/Tools"]
+position = Vector3(0.26, -0.2, -0.5)
+
+[node name="Body" type="MeshInstance3D" parent="CameraPivot/Camera3D/Tools/FlashlightModel"]
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("Mesh_flash_body")
+material_override = SubResource("Mat_dark")
+
+[node name="Head" type="MeshInstance3D" parent="CameraPivot/Camera3D/Tools/FlashlightModel"]
+position = Vector3(0, 0, -0.16)
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("Mesh_flash_head")
+material_override = SubResource("Mat_lens")
+
+[node name="HandR" type="Node3D" parent="CameraPivot/Camera3D/Tools/FlashlightModel"]
+position = Vector3(0, 0, 0.09)
+
+[node name="Glove" type="MeshInstance3D" parent="CameraPivot/Camera3D/Tools/FlashlightModel/HandR"]
+mesh = SubResource("Mesh_glove")
+material_override = SubResource("Mat_glove")
+
+[node name="TrapModel" type="Node3D" parent="CameraPivot/Camera3D/Tools"]
+position = Vector3(0.25, -0.28, -0.55)
+rotation_degrees = Vector3(-15, 15, 0)
+
+[node name="Plate" type="MeshInstance3D" parent="CameraPivot/Camera3D/Tools/TrapModel"]
+mesh = SubResource("Mesh_trap_model")
+material_override = SubResource("Mat_yellow")
+
+[node name="HandR" type="Node3D" parent="CameraPivot/Camera3D/Tools/TrapModel"]
+position = Vector3(0.12, 0.02, 0.06)
+
+[node name="Glove" type="MeshInstance3D" parent="CameraPivot/Camera3D/Tools/TrapModel/HandR"]
+mesh = SubResource("Mesh_glove")
+material_override = SubResource("Mat_glove")
+
+[node name="HandL" type="Node3D" parent="CameraPivot/Camera3D/Tools/TrapModel"]
+position = Vector3(-0.12, 0.02, 0.06)
+
+[node name="Glove" type="MeshInstance3D" parent="CameraPivot/Camera3D/Tools/TrapModel/HandL"]
+mesh = SubResource("Mesh_glove")
+material_override = SubResource("Mat_glove")
+
+[node name="VacuumModel" type="Node3D" parent="CameraPivot/Camera3D/Tools"]
+position = Vector3(0.3, -0.3, -0.6)
+
+[node name="Body" type="MeshInstance3D" parent="CameraPivot/Camera3D/Tools/VacuumModel"]
+rotation_degrees = Vector3(90, 0, 0)
+mesh = SubResource("Mesh_vac_body")
+material_override = SubResource("Mat_red")
+
+[node name="Nozzle" type="MeshInstance3D" parent="CameraPivot/Camera3D/Tools/VacuumModel"]
+position = Vector3(0, -0.05, -0.24)
+mesh = SubResource("Mesh_vac_nozzle")
+material_override = SubResource("Mat_dark")
+
+[node name="HandR" type="Node3D" parent="CameraPivot/Camera3D/Tools/VacuumModel"]
+position = Vector3(0, 0.085, 0.04)
+
+[node name="Glove" type="MeshInstance3D" parent="CameraPivot/Camera3D/Tools/VacuumModel/HandR"]
+mesh = SubResource("Mesh_glove")
+material_override = SubResource("Mat_glove")
+
+[node name="HandL" type="Node3D" parent="CameraPivot/Camera3D/Tools/VacuumModel"]
+position = Vector3(0, 0, -0.2)
+
+[node name="Glove" type="MeshInstance3D" parent="CameraPivot/Camera3D/Tools/VacuumModel/HandL"]
+mesh = SubResource("Mesh_glove")
+material_override = SubResource("Mat_glove")
+
+[node name="IdleHandL" type="Node3D" parent="CameraPivot/Camera3D/Tools"]
+position = Vector3(-0.28, -0.36, -0.42)
+
+[node name="Glove" type="MeshInstance3D" parent="CameraPivot/Camera3D/Tools/IdleHandL"]
+mesh = SubResource("Mesh_glove")
+material_override = SubResource("Mat_glove")
+
+[node name="ArmR" type="MeshInstance3D" parent="CameraPivot/Camera3D/Tools"]
+mesh = SubResource("Mesh_arm")
+material_override = SubResource("Mat_sleeve")
+
+[node name="ArmL" type="MeshInstance3D" parent="CameraPivot/Camera3D/Tools"]
+mesh = SubResource("Mesh_arm")
+material_override = SubResource("Mat_sleeve")
+
+[node name="BroomHitbox" type="Area3D" parent="."]
+position = Vector3(0, 0.75, -1.1)
+collision_layer = 0
+collision_mask = 2
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BroomHitbox"]
+shape = SubResource("Shape_broom_hit")
+
+[node name="VacuumFX" type="Node3D" parent="."]
+top_level = true
+visible = false
+
+[node name="Cone" type="MeshInstance3D" parent="VacuumFX"]
+position = Vector3(0, 0, -1.6)
+rotation_degrees = Vector3(-90, 0, 0)
+cast_shadow = 0
+mesh = SubResource("Mesh_cone")
+material_override = SubResource("Mat_cone")
+
+[node name="TrapGhost" type="MeshInstance3D" parent="."]
+top_level = true
+visible = false
+cast_shadow = 0
+mesh = SubResource("Mesh_ghost")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+layer = 5
+
+[node name="Crosshair" type="ColorRect" parent="HUD"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -2.0
+offset_top = -2.0
+offset_right = 2.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 0.8)
+
+[node name="HintLabel" type="Label" parent="HUD"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -450.0
+offset_top = -96.0
+offset_right = 450.0
+offset_bottom = -62.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="ToolBar" type="HBoxContainer" parent="HUD"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -420.0
+offset_top = -56.0
+offset_right = 420.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 28
+alignment = 1
+
+[node name="Tool1" type="Label" parent="HUD/ToolBar"]
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 22
+text = "[1] Escoba"
+
+[node name="Tool2" type="Label" parent="HUD/ToolBar"]
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 22
+text = "[2] Linterna"
+
+[node name="Tool3" type="Label" parent="HUD/ToolBar"]
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 22
+text = "[3] Trampa  0/3"
+
+[node name="Tool4" type="Label" parent="HUD/ToolBar"]
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 22
+text = "[4] Aspiradora"
